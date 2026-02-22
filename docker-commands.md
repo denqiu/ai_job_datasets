@@ -2,7 +2,7 @@
 
 ## Build
 
-<code>docker build -t username/repository:v1</code>
+<code>docker build -t username/repository:v1 .</code>
 
 ## Push Changes to Hub
 
@@ -35,7 +35,7 @@
 **Require login access**
 
 <pre>
-docker build -t username/repository
+docker build -t username/repository .
 docker push username/repository
 </pre>
 
@@ -44,7 +44,7 @@ docker push username/repository
 **Require login access**
 
 <pre>
-docker build -t username/repository:v2
+docker build -t username/repository:v2 .
 docker push username/repository:v2
 </pre>
 
