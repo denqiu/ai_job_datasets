@@ -19,3 +19,7 @@
 ## Show full snapshot of repo at commit, or all existing files in repo at the moment commit was created:
 
 <code>git ls-tree --name-only -r commit-id</code>
+
+## Show file contents:
+
+<code>git show commit-id:filename</code>
