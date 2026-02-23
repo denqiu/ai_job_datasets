@@ -2,7 +2,7 @@
 services:
   transformation:
     build: .
-    image: ${DOCKER_USERNAME}/${DOCKER_REPO}
+    image: ${DOCKER_USERNAME}/${DOCKER_REPO}:${COMMIT_TAG}
     container_name: ${DOCKER_CONTAINER}
 # Replaced bind mount with docker cp. See run_docker.sh.
 #    volumes:
