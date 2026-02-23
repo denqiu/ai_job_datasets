@@ -19,7 +19,8 @@ jobs:
       DOCKER_CONTAINER: ${{secrets.DOCKER_CONTAINER}}
       # Provided automatically by GitHub
       GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-      TAG: ${{github.ref_name}}
+      LATEST_TAG: ${{github.ref_name}}
+      COMMIT_TAG: ${{github.ref_name}}
     steps:
       - name: Checkout repo to Github Actions runner
         uses: actions/checkout@v4
@@ -30,11 +31,11 @@ jobs:
       # How to release: https://dev.to/ayoub3bidi/quick-tutorial-how-to-add-a-release-github-workflow-56ib
       - name: Release CSV
         run: |
-          gh release create "$TAG" \
+          gh release create "$LATEST_TAG" \
             --repo="$GITHUB_REPOSITORY" \
-            --title="$TAG" \
+            --title="$LATEST_TAG" \
             --generate-notes \
-            output/numpy_ai_job_datasets_${TAG}.csv
+            output/numpy_ai_job_datasets_${LATEST_TAG}.csv
       - name: Download CSV via Artifact System
         if: false
         uses: actions/upload-artifact@v4
